@@ -1,0 +1,36 @@
+<!-- from.html data should be sent to formDetails.html and displayed there. The form should get method to submit the data. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{% url 'fd' %}" method="GET">
+  <!-- Name Field -->
+  <div>
+    <label for="userName">Name:</label>
+    <input type="text" id="userName" name="name" required placeholder="John Doe"><br><br>
+  </div>
+
+  <!-- Email Field -->
+  <div>
+    <label for="userEmail">Email:</label>
+    <input type="email" id="userEmail" name="email" required placeholder="john@example.com"><br><br>
+  </div>
+
+  <!-- Age Field -->
+  <div>
+    <label for="userAge">Age:</label>
+    <input type="number" id="userAge" name="age" min="1" max="120" required placeholder="25"><br><br>
+  </div>
+
+  <!-- Submit Button -->
+  <div>
+    <button type="submit">Submit Data</button>
+  </div>
+</form>
+</body>
+</html>

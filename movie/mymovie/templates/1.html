@@ -1,0 +1,26 @@
+<nav style="display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #4F46E5, #7C3AED); padding: 15px 30px; font-family: sans-serif;">
+    <a href="{% url 'nav' %}" style="color: white; font-size: 24px; font-weight: bold; text-decoration: none;">
+        CineFlix
+    </a>
+
+    <div style="display: flex; gap: 20px;">
+        <a href="{% url 'home' %}" style="color: white; text-decoration: none; font-size: 16px;">Home</a>
+        <a href="{% url 'about' %}" style="color: white; text-decoration: none; font-size: 16px;">About</a>
+        <a href="{% url 'contact' %}" style="color: white; text-decoration: none; font-size: 16px;">Contact</a>
+    </div>
+</nav>
+
+{% block content %}
+
+<h1 style="text-align:center; color:#4F46E5;">Main Page</h1>
+
+{% endblock %}
+
+<footer style="background: #1E293B; color: #CBD5E1; text-align: center; padding: 20px; font-family: sans-serif; font-size: 14px;">
+    <p>&copy; 2026 CineFlix Movie Database. All rights reserved.</p>
+
+    <div style="margin-top: 10px;">
+        <a href="#" style="color: #CBD5E1; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+        <a href="#" style="color: #CBD5E1; text-decoration: none; margin: 0 10px;">Terms of Service</a>
+    </div>
+</footer>
