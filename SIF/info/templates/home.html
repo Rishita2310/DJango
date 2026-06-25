@@ -3,10 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SIF - Student Information System</title>
+    <style>
+        /* Base Dark Theme Variables matching Add Details Form */
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --primary-color: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.05) 0px, transparent 50%);
+            color: var(--text-color);
+            padding: 2.5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* Modernized Navigation Header Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sleek Navigation Logout Link Button */
+        .logout-link {
+            background-color: transparent;
+            color: var(--danger-color);
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logout-link:hover {
+            background-color: var(--danger-color);
+            color: white;
+            border-color: var(--danger-hover);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Flexible Structural Content Grid */
+        .data-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Glassmorphism Profile Info Card Design */
+        .card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.75rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Card Typography Fields Hierarchy */
+        .card p {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Display Student Name Header styling */
+        .card .student-name {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Fixed-Width Label Alignment Structure */
+        .card p strong {
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        /* Footer Center Placement Block Wrapper */
+        .action-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* High-Utility Primary Call-To-Action Link Button */
+        .add-details-link {
+            background-color: var(--primary-color);
+            color: #0f172a;
+            padding: 0.9rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+
+        .add-details-link:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.5);
+        }
+    </style>
 </head>
 <body>
-    <h1>SIF</h1>
-    <a href="{% url 'l' %}">logout</a>
+
+    <header>
+        <h1>SIF</h1>
+        <div class="action-container">
+        <a href="{% url 'add_details' %}" class="add-details-link">Add details</a></div>
+        <div class="action-container">
+        <a href="{% url 'l' %}" class="logout-link">Logout</a><br><br>
+        
+    </div>
+    </header>
+
+    <div class="data-container">
+        {% for i in data %}
+        <div class="card">
+            <p class="student-name">{{ i.name }}</p>
+            <p><strong>Roll No:</strong> {{ i.roll_no }}</p>
+            <p><strong>Enroll:</strong> {{ i.enroll }}</p>
+            <p><strong>DOB:</strong> {{ i.dob }}</p>
+            <p><strong>Title:</strong> {{ i.title }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    
+
 </body>
 </html>

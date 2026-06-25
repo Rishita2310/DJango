@@ -1,10 +1,12 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login,logout
+from .models import Student
 
 # Create your views here.
 def home(request):
-    return render(request,"home.html")
+    data=Student.objects.all()
+    return render(request,"home.html",{"data":data})
 
 def user_login(request):
     if request.method=="POST":
@@ -21,3 +23,15 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect("login")
+
+def add_details(request):
+    if request.method=="POST":
+        name=request.POST.get("name")
+        roll_no=request.POST.get("roll_no")
+        enroll=request.POST.get("enroll")
+        dob=request.POST.get("dob")
+        title=request.POST.get("title")
+        Student.objects.create(name=name, roll_no=roll_no, enroll=enroll, dob=dob, title=title)
+        return redirect("home")
+    
+    return render(request,"form.html")
