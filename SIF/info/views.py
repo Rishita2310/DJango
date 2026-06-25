@@ -35,3 +35,21 @@ def add_details(request):
         return redirect("home")
     
     return render(request,"form.html")
+
+def edit_details(request, id):
+    student = Student.objects.get(id=id)
+    if request.method == "POST":
+        student.name = request.POST.get("name")
+        student.roll_no = request.POST.get("roll_no")
+        student.enroll = request.POST.get("enroll")
+        student.dob = request.POST.get("dob")
+        student.title = request.POST.get("title")
+        student.save()
+        return redirect("home")
+    
+    return render(request, "form.html", {"data": student})
+
+def delete_details(request, id):
+    student = Student.objects.get(id=id)
+    student.delete()
+    return redirect("home")
