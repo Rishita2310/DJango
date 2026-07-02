@@ -1,5 +1,7 @@
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Student
+from .models import Student,Faculty
+from .serializers import StudentSerializer,FacultySerializer
+from rest_framework import viewsets
 # Create your views here.
 
 def home(request):
@@ -25,3 +27,13 @@ def delete(request,id):
     f=get_object_or_404(Student,id=id)
     f.delete()
     return redirect("display")
+
+
+class StudentViewSet(viewsets.ModelViewSet):
+    queryset=Student.objects.all()
+    serializer_class=StudentSerializer
+
+
+class FacultyViewSet(viewsets.ModelViewSet):
+    queryset=Faculty.objects.all()
+    serializer_class=FacultySerializer

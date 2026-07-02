@@ -13,6 +13,12 @@ class Student(models.Model):
     name = models.CharField(max_length=100)
     enroll = models.IntegerField()
     email = models.CharField(max_length=100)
+    image = models.ImageField(
+        upload_to='students/',
+        blank=True,
+        null=True
+    )
+
     dept = models.ForeignKey(Department, on_delete=models.CASCADE)
 
     def __str__(self):

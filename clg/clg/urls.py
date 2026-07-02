@@ -24,4 +24,8 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('show/', views.show_stu, name='show_stu'),
     path('upload/', views.upload, name='upload'),
+    # path('add-department/',views.add_department, name='add_department'),
+    # path('departments/',views.show_departments,name='show_departments'),
+    # path('add-student/', views.add_student,name='add_student'),
+    # path('export-csv/',  views.export_csv,  name='export_csv'),
 ]
