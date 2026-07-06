@@ -2,6 +2,7 @@ from django.shortcuts import render,get_object_or_404,redirect
 from .models import Student,Faculty
 from .serializers import StudentSerializer,FacultySerializer
 from rest_framework import viewsets
+from .permissions import isAdminOrReadonly
 # Create your views here.
 
 def home(request):
@@ -32,8 +33,9 @@ def delete(request,id):
 class StudentViewSet(viewsets.ModelViewSet):
     queryset=Student.objects.all()
     serializer_class=StudentSerializer
-
+    permission_classes=[isAdminOrReadonly]
 
 class FacultyViewSet(viewsets.ModelViewSet):
     queryset=Faculty.objects.all()
     serializer_class=FacultySerializer
+    permission_classes=[isAdminOrReadonly]  
